@@ -1,0 +1,323 @@
+% --------------- %
+% ---  JOB    --- %
+% --------------- %
+
+Job: "tWZ4L"
+  CmeLabel: "13 TeV"
+  POI: "SigXsecOverSM"
+  ReadFrom: NTUP
+  %ReplacementFile: twz4_replacement.txt
+  NtuplePaths: "/eos/user/k/kebarend/tWZ/TRexFitter/Samples/FourLeptonChannel/" 
+  OutputDir: "/eos/user/k/kebarend/tWZ/TRexFitter/Results/"
+  Label: "Four Lepton"
+  LumiLabel: "140fb^{-1}"
+  MCweight: "((lumi * xSection)/sumWeights_NOSYS) * weight_mc_NOSYS * weight_beamspot * weight_pileup_NOSYS * weight_jvt_effSF_NOSYS * weight_ftag_effSF_GN2v01_Continuous_NOSYS * globalTriggerEffSF_NOSYS * weight_leptonSF_tight_NOSYS"
+  Lumi: 1.0
+  GetChi2: STAT
+  PlotOptions: "NOXERR,NOENDERR"
+  %UseATLASRounding: TRUE
+  NtupleName: "reco"
+  SuppressNegativeBinWarnings: True
+  DebugLevel: 1
+  SystControlPlots: FALSE
+  SystPruningShape: 0.01
+  SystPruningNorm: 0.01
+  HistoChecks: NOCRASH
+  SplitHistoFiles: TRUE
+  ImageFormat: "png"
+  SystCategoryTables: TRUE
+  DoSummaryPlot: TRUE
+  SummaryLogY: TRUE
+  SystControlPlots: TRUE
+  DoTables: TRUE
+  DoSignalRegionsPlot: TRUE
+  DoPieChartPlot: TRUE
+  DoSystNormalizationPlots: TRUE
+  % BlindingThreshold: 0.1
+  BlindSRs: TRUE
+  Label: "Preliminary"
+  UseATLASRounding: TRUE
+  CorrelationThreshold: 0.1
+  RankingMaxNP: 10
+  % CustomAsimov_PLACEHOLDER
+
+
+% --------------- %
+% ---  FIT    --- %
+% --------------- %
+
+Fit: "fit"
+  FitType: SPLUSB
+  FitBlind: True
+  POIAsimov: 1
+  FitRegion: CRSR
+  UseMinos: SigXsecOverSM
+  % GetGoodnessOfFit: TRUE
+  % FitRegion: CRONLY     %part of blinding
+  % LHscanMin: -1.5
+  % LHscanMax: 3
+  NumCPU: 4
+  SetRandomInitialNPval: 0.05
+
+% --------------- %
+% ---  LIMIT    --- %
+% --------------- %
+
+Limit: "limit"
+  LimitType: ASYMPTOTIC
+  LimitBlind: TRUE  %part of blinding
+
+% --------------- %
+% ---  SIGNIFICANCE    --- %
+% --------------- %
+
+Significance: "sig"
+  SignificanceBlind: True
+  POIAsimov: 1
+
+% --------------- %
+% --- REGIONS --- %
+% --------------- %
+
+
+Region: "tWZOFSR"
+  Type: SIGNAL
+  Variable: "HT_NOSYS", 15,0,700
+  VariableTitle: "HT"
+  Label: "4l (T), tWZ OF SR"
+  ShortLabel: "tWZ OF SR"
+  NtuplePathSuff: "tWZOFSR"
+  DataType: ASIMOV
+
+
+Region: "tWZSFSR"
+  Type: SIGNAL
+  Variable: "HT_NOSYS", 15,0,700
+  VariableTitle: "HT"
+  Label: "4l (T), tWZ SF SR"
+  ShortLabel: "tWZ SF SR"
+  NtuplePathSuff: "tWZSFSR"
+  DataType: ASIMOV
+
+Region: "tWZLooseSR"
+  Type: SIGNAL
+  Variable: "HT_NOSYS", 15,0,700
+  VariableTitle: "HT"
+  Label: "4l (3T1L), tWZ SR"
+  ShortLabel: "tWZ 3T1L SR"
+  NtuplePathSuff: "tWZLooseSR"
+  DataType: ASIMOV
+
+Region: "ttZCR"
+  Type: CONTROL
+  Variable: "HT_NOSYS", 15,0,700
+  VariableTitle: "HT"
+  Label: "4l (T), t#bar{t}Z CR"
+  ShortLabel: "t#bar{t}Z CR"
+  NtuplePathSuff: "ttZCR"
+  DataType: DATA
+
+Region: "ZZbCR"
+  Type: CONTROL
+  Variable: "HT_NOSYS", 15,0,700
+  VariableTitle: "HT"
+  Label: "4l (T), ZZb CR"
+  ShortLabel: "ZZb CR"
+  NtuplePathSuff: "ZZbCR"
+  DataType: DATA
+
+
+% --------------- %
+% --- SAMPLES --- %
+% --------------- %
+
+% Normal samples
+
+Sample: "data"
+  Title: "data"
+  Type: DATA
+  NtupleFile: "Data"
+
+Sample: "tWZ"
+  Type: SIGNAL
+  Title: "tWZ"
+  TexTitle: "$tWZ$"
+  FillColor: 1
+  LineColor: 1
+  NtupleFile: "tWZ_DR1"
+
+Sample: "ttZ"
+  Type: BACKGROUND
+  Title: "t#bar{t}Z"
+  TexTitle: "t#bar{t}Z"
+  FillColorRGB: 0, 255, 0
+  LineColorRGB: 0, 255, 0
+  NtupleFile: "ttZ_Sherpa"
+
+Sample: "zz_b"
+  Type: BACKGROUND
+  Title: "ZZ+b"
+  FillColor: 593
+  LineColor: 593
+  NtupleFile: "ZZ_Sherpa"
+  Selection: "eventTruthFlavour_NOSYS==5"
+
+Sample: "zz_c"
+  Type: BACKGROUND
+  Title: "ZZ+c"
+  FillColor: 600
+  LineColor: 600
+  NtupleFile: "ZZ_Sherpa"
+  Selection: "eventTruthFlavour_NOSYS==4"
+
+Sample: "zz_l"
+  Type: BACKGROUND
+  Title: "ZZ+light"
+  FillColor: 602
+  LineColor: 602
+  NtupleFile: "ZZ_Sherpa"
+  Selection: "eventTruthFlavour_NOSYS==0"
+
+Sample: "wz"
+  Type: BACKGROUND
+  Title: "WZ"
+  FillColor: 2
+  LineColor: 2
+  NtupleFile: "WZ_Sherpa"
+
+%%other backgrounds%%
+
+Sample: "VVV"
+  Type: BACKGROUND
+  Title: "tZq"
+  FillColor: 20
+  LineColor: 20
+  NtupleFile: "VVV_Sherpa"
+
+Sample: "tzq"
+  Type: BACKGROUND
+  Title: "tZq"
+  FillColor: 9
+  LineColor: 9
+  NtupleFile: "tZq_aMCPy8EG"
+
+Sample: "ttG"
+  Type: BACKGROUND
+  Title: "t\bar{t}\gamma"
+  FillColor: 11
+  LineColor: 11
+  NtupleFile: "ttGamma_MadPy8EG"
+
+Sample: "tt"
+  Type: BACKGROUND
+  Title: "t\bar{t}"
+  FillColor: 5
+  LineColor: 5
+  NtupleFile: "tt_PhPy8EG"
+
+Sample: "ttW"
+  Type: BACKGROUND
+  Title: "t\bar{t}W"
+  FillColor: 12
+  LineColor: 12
+  NtupleFile: "ttW_Sherpa"
+
+Sample: "ttH"
+  Type: BACKGROUND
+  Title: "t\bar{t}H"
+  FillColor: 25
+  LineColor: 25
+  NtupleFile: "ttH_PhPy8EG"
+
+Sample: "ttWW"
+  Type: BACKGROUND
+  Title: "t\bar{t}WW"
+  FillColor: 7
+  LineColor: 7
+  NtupleFile: "ttWW_MadPy8EG"
+
+Sample: "ttt"
+  Type: BACKGROUND
+  Title: "t\bar{t}t"
+  FillColor: 30
+  LineColor: 30
+  NtupleFile: "ttt_MGPy8EG"
+
+Sample: "tttt"
+  Type: BACKGROUND
+  Title: "t\bar{t}t\bar{t}"
+  FillColor: 35
+  LineColor: 35
+  NtupleFile: "tttt_aMCPy8EG"
+
+Sample: "VH"
+  Type: BACKGROUND
+  Title: "VH"
+  FillColor: 40
+  LineColor: 40
+  NtupleFile: "VH_PhPy8EG"
+
+Sample: "tW"
+  Type: BACKGROUND
+  Title: "tW"
+  FillColor: 45
+  LineColor: 45
+  NtupleFile: "tW_PhPy8EG"
+
+Sample: "VG"
+  Type: BACKGROUND
+  Title: "V\gamma"
+  FillColor: 50
+  LineColor: 50
+  NtupleFile: "VGamma_Sherpa"
+
+Sample: "V"
+  Type: BACKGROUND
+  Title: "V+jets"
+  FillColor: 86
+  LineColor: 86
+  NtupleFile: "V_Sherpa"
+
+% --------------- %
+% - NORMFACTORS - %
+% --------------- %
+
+NormFactor: "SigXsecOverSM"
+  Title: "tWZ"
+  Nominal: 1
+  Min: 0
+  Max: 10
+  Samples: tWZ
+
+% --------------- %
+% - SYSTEMATICS - %
+% --------------- %
+
+Systematic: "ZZ_XS"
+  Title: "ZZ XS"
+  Type: OVERALL
+  OverallUp: 0.2
+  OverallDown: -0.2
+  Samples: "zz_b"
+  Category: "normalisation"
+
+Systematic: "ttZ_XS"
+  Title: "ttZ XS"
+  Type: OVERALL
+  OverallUp: 0.5
+  OverallDown: -0.5
+  Samples: "ttZ"
+  Category: "normalisation"
+
+%Systematic: "tWZ_DR2"
+%	Title: "#it{Wt} DS vs DR"
+%	Type: HISTO
+%	Samples: WtDR_mc20ade
+%  %ReferenceSample: "WtDR_mc20ade"	
+%  HistoFilesUp: "WtDS_mc20a_Njobs_1_jobIndex_0","WtDS_mc20d_Njobs_1_jobIndex_0","WtDS_mc20e_Njobs_1_jobIndex_0"
+%  HistoNameUp: "NOSYS/"
+%  Smoothing: 40
+%  #SmoothingOption: TTBARRESONANCE
+%  Symmetrisation: ONESIDED
+%	Category: Wt_modelling
+

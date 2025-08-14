@@ -1,0 +1,543 @@
+% --------------- %
+% ---  JOB    --- %
+% --------------- %
+
+Job: "tWZOFSR"
+  CmeLabel: "13 TeV"
+  POI: "SigXsecOverSM"
+  ReadFrom: NTUP
+  %ReplacementFile: twz4_replacement.txt
+  NtuplePaths: "/eos/user/k/kebarend/tWZ/TRexFitter/Samples/FourLeptonChannel/" 
+  OutputDir: "/eos/user/k/kebarend/tWZ/TRexFitter/Results/4LepKinematics/"
+  Label: "4 Lepton"
+  LumiLabel: "140fb^{-1}"
+  MCweight: "((lumi * xSection)/sumWeights_NOSYS) * weight_mc_NOSYS * weight_beamspot * weight_pileup_NOSYS * weight_jvt_effSF_NOSYS * weight_ftag_effSF_GN2v01_Continuous_NOSYS * globalTriggerEffSF_NOSYS * weight_leptonSF_tight_NOSYS"
+  Lumi: 1.0
+  GetChi2: STAT
+  PlotOptions: "NOXERR,NOENDERR"
+  %UseATLASRounding: TRUE
+  NtupleName: "reco"
+  DebugLevel: 1
+  SystControlPlots: FALSE
+  SystPruningShape: 0.01
+  SystPruningNorm: 0.01
+  HistoChecks: NOCRASH
+  SplitHistoFiles: TRUE
+  ImageFormat: "pdf"
+  SystCategoryTables: TRUE
+  DoSummaryPlot: TRUE
+  SummaryLogY: FALSE
+  SystControlPlots: TRUE
+  DoTables: TRUE
+  DoSignalRegionsPlot: TRUE
+  DoPieChartPlot: TRUE
+  DoSystNormalizationPlots: TRUE
+  %BlindingThreshold: 0.1
+  BlindSRs: TRUE
+  Label: "Preliminary"
+  %UseATLASRounding: TRUE
+  CorrelationThreshold: 0.1
+  RankingMaxNP: 10
+  PrePostFitCanvasSize: 650, 700
+  % CustomAsimov_PLACEHOLDER
+  % Selection: "mu_triggers_NOSYS == 1 && mu_firedTriggers_NOSYS == 1"
+
+
+% --------------- %
+% ---  FIT    --- %
+% --------------- %
+
+Fit: "fit"
+  FitType: SPLUSB
+  FitBlind: True
+  POIAsimov: 1
+  UseMinos: SigXsecOverSM
+  %GetGoodnessOfFit: TRUE
+  %FitRegion: CRONLY     %part of blinding
+  NumCPU: 1
+  SetRandomInitialNPval: 0.05
+
+% --------------- %
+% ---  LIMIT    --- %
+% --------------- %
+
+Limit: "limit"
+  LimitType: ASYMPTOTIC
+  LimitBlind: TRUE  %part of blinding
+
+% --------------- %
+% ---  SIGNIFICANCE    --- %
+% --------------- %
+
+Significance: "sig"
+  SignificanceBlind: True
+  POIAsimov: 1
+
+% --------------- %
+% --- REGIONS --- %
+% --------------- %
+
+Region: "nJets"
+  Type: CONTROL
+  Variable: "nJets_NOSYS", 10,0,10
+  VariableTitle: "n(Jets)"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  DataType: ASIMOV
+
+Region: "nBJets"
+  Type: CONTROL
+  Variable: "nBjets_NOSYS", 10,0,10
+  VariableTitle: "n(Bjets)"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  DataType: ASIMOV
+
+Region: "el_pt"
+  Type: CONTROL
+  Variable: "el_pt_GeV_NOSYS",20,0,500
+  VariableTitle: "Electron p_T [GeV]"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  Binning: 0,10,30,50,70,90,110,130,150,170,190,210,230,250,270,290,310,350,400,500
+  DataType: ASIMOV
+
+Region: "el_eta"
+  Type: CONTROL
+  Variable: "el_eta",18,-4.5,4.5
+  VariableTitle: "Electron \eta"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  DataType: ASIMOV
+
+Region: "mu_pt"
+  Type: CONTROL
+  Variable: "mu_pt_GeV_NOSYS",20,0,500
+  VariableTitle: "Muon p_T [GeV]"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  Binning: 0,10,30,50,70,90,110,130,150,170,190,210,230,250,270,290,310,350,400,500
+  DataType: ASIMOV
+
+Region: "mu_eta"
+  Type: CONTROL
+  Variable: "mu_eta",18,-4.5,4.5
+  VariableTitle: "Muon \eta"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  DataType: ASIMOV
+
+Region: "jet_pt"
+  Type: CONTROL
+  Variable: "jet_pt_GeV_NOSYS",20,0,500
+  VariableTitle: "Jet p_T [GeV]"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  Binning: 0,20,40,60,80,100,120,140,160,180,200,220,240,260,280,300,320,350,400,500
+  DataType: ASIMOV
+
+Region: "jet_eta"
+  Type: CONTROL
+  Variable: "jet_eta",18,-4.5,4.5
+  VariableTitle: "Jet \eta"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  DataType: ASIMOV
+
+Region: "jet0_pt"
+  Type: CONTROL
+  Variable: "jet0_pt_NOSYS",20,0,500
+  VariableTitle: "Leading jet p_T [GeV]"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  Binning: 0,20,40,60,80,100,120,140,160,180,200,220,240,260,280,300,320,350,400,500
+  DataType: ASIMOV
+
+Region: "jet0_eta"
+  Type: CONTROL
+  Variable: "jet0_eta_NOSYS",18,-4.5,4.5
+  VariableTitle: "Leading jet #eta"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  DataType: ASIMOV
+
+Region: "lep0_pt"
+  Type: CONTROL
+  Variable: "lep0_pt_NOSYS",20,0,500
+  VariableTitle: "Leading lepton p_T [GeV]"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  Binning: 0,10,28,50,70,90,110,130,150,170,190,210,230,250,270,290,310,350,400,500
+  DataType: ASIMOV
+
+Region: "lep1_pt"
+  Type: CONTROL
+  Variable: "lep1_pt_NOSYS",20,0,500
+  VariableTitle: "Subleading lepton p_T [GeV]"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  Binning: 0,10,18,50,70,90,110,130,150,170,190,210,230,250,270,290,310,350,400,500
+  DataType: ASIMOV
+
+Region: "lep2_pt"
+  Type: CONTROL
+  Variable: "lep2_pt_NOSYS",20,0,500
+  VariableTitle: "Sub subleading lepton p_T [GeV]"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  Binning: 0,10,30,50,70,90,110,130,150,170,190,210,230,250,270,290,310,350,400,500
+  DataType: ASIMOV
+
+Region: "lep3_pt"
+  Type: CONTROL
+  Variable: "lep3_pt_NOSYS",20,0,500
+  VariableTitle: "Sub Sub subleading lepton p_T [GeV]"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  Binning: 0,10,30,50,70,90,110,130,150,170,190,210,230,250,270,290,310,350,400,500
+  DataType: ASIMOV
+
+Region: "lep0_eta"
+  Type: CONTROL
+  Variable: "lep0_eta_NOSYS",18,-4.5,4.5
+  VariableTitle: "Leading lepton \eta"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  DataType: ASIMOV
+
+Region: "lep1_eta"
+  Type: CONTROL
+  Variable: "lep1_eta_NOSYS",18,-4.5,4.5
+  VariableTitle: "Subleading lepton \eta"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  DataType: ASIMOV
+
+Region: "lep2_eta"
+  Type: CONTROL
+  Variable: "lep2_eta_NOSYS",18,-4.5,4.5
+  VariableTitle: "Sub subleading lepton \eta"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  DataType: ASIMOV
+
+Region: "lep3_eta"
+  Type: CONTROL
+  Variable: "lep3_eta_NOSYS",18,-4.5,4.5
+  VariableTitle: "Sub sub subleading lepton \eta"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  DataType: ASIMOV
+
+Region: "lepSumCharge"
+  Type: CONTROL
+  Variable: "lep_sum_charge_NOSYS", 10,-5,5
+  VariableTitle: "\sum lepton charge"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  DataType: ASIMOV
+
+Region: "massOSSFFlag"
+  Type: CONTROL
+  Variable: "differenceMassOSSFFlag_NOSYS", 10,0,10
+  VariableTitle: "massOSSF Flag"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  DataType: ASIMOV
+
+Region: "massOSSF"
+  Type: CONTROL
+  Variable: "extractMassOSSF_NOSYS", 20,0,500
+  VariableTitle: "massOSSF"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  DataType: ASIMOV
+
+Region: "ZCandidates"
+  Type: CONTROL
+  Variable: "ZCandidates_NOSYS", 20,60,130
+  VariableTitle: "m(ZCandidates)"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  DataType: ASIMOV
+
+Region: "nZCandidates"
+  Type: CONTROL
+  Variable: "nZCandidates_NOSYS", 10,0,10
+  VariableTitle: "n(ZCandidates)"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  DataType: ASIMOV
+
+Region: "ZCandidateFlag"
+  Type: CONTROL
+  Variable: "ZCandidateFlag_NOSYS", 10,0,10
+  VariableTitle: "ZCandidateFlag"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  DataType: ASIMOV
+
+Region: "signalRegionType"
+  Type: CONTROL
+  Variable: "signalRegionType_NOSYS", 10,0,10
+  VariableTitle: "signalRegionType"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  DataType: ASIMOV
+
+Region: "jet_el_deltaR"
+  Type: CONTROL
+  Variable: "jet_el_deltaR_NOSYS", 10,0,10
+  VariableTitle: "\deltaR(jet,el)"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  Binning: 0,0.2,0.4,1,2,5,10
+  DataType: ASIMOV
+
+Region: "jet_mu_deltaR"
+  Type: CONTROL
+  Variable: "jet_mu_deltaR_NOSYS", 10,0,10
+  VariableTitle: "\deltaR(jet,mu)"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  Binning: 0,0.2,0.4,1,2,5,10
+  DataType: ASIMOV
+
+Region: "jet_jet_deltaR"
+  Type: CONTROL
+  Variable: "jet_jet_deltaR_NOSYS", 10,0,10
+  VariableTitle: "\deltaR(jet,jet)"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  Binning: 0,0.2,0.4,1,2,5,10
+  DataType: ASIMOV
+
+Region: "el_el_deltaR"
+  Type: CONTROL
+  Variable: "el_el_deltaR_NOSYS", 10,0,10
+  VariableTitle: "\deltaR(el,el)"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  Binning: 0,0.2,0.4,1,2,5,10
+  DataType: ASIMOV
+
+Region: "el_mu_deltaR"
+  Type: CONTROL
+  Variable: "el_mu_deltaR_NOSYS", 10,0,10
+  VariableTitle: "\deltaR(el,mu)"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  Binning: 0,0.2,0.4,1,2,5,10
+  DataType: ASIMOV
+
+Region: "mu_mu_deltaR"
+  Type: CONTROL
+  Variable: "mu_mu_deltaR_NOSYS", 10,0,10
+  VariableTitle: "\deltaR(mu,mu)"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  Binning: 0,0.2,0.4,1,2,5,10
+  DataType: ASIMOV
+
+Region: "HT"
+  Type: CONTROL
+  Variable: "HT_NOSYS", 20,0,1200
+  VariableTitle: "HT"
+  Label: "4L (T), tWZOFSR"
+  ShortLabel: "tWZOFSR"
+  NtuplePathSuff: "tWZOFSR"
+  DataType: ASIMOV
+
+% --------------- %
+% --- SAMPLES --- %
+% --------------- %
+
+% Normal samples
+
+Sample: "tWZ"
+  Type: SIGNAL
+  Title: "tWZ"
+  TexTitle: "$tWZ$"
+  FillColor: 1
+  LineColor: 1
+  NtupleFile: "tWZ_DR1"
+
+Sample: "ttz"
+  Type: BACKGROUND
+  Title: "t#bar{t}Z"
+  TexTitle: "t#bar{t}Z"
+  FillColorRGB: 0, 255, 0
+  LineColorRGB: 0, 255, 0
+  NtupleFile: "ttZ_Sherpa"
+
+Sample: "zz_b"
+  Type: BACKGROUND
+  Title: "ZZ+b"
+  FillColor: 593
+  LineColor: 593
+  NtupleFile: "ZZ_Sherpa"
+  Selection: "eventTruthFlavour_NOSYS==5"
+
+Sample: "zz_c"
+  Type: BACKGROUND
+  Title: "ZZ+c"
+  FillColor: 600
+  LineColor: 600
+  NtupleFile: "ZZ_Sherpa"
+  Selection: "eventTruthFlavour_NOSYS==4"
+
+Sample: "zz_l"
+  Type: BACKGROUND
+  Title: "ZZ+light"
+  FillColor: 602
+  LineColor: 602
+  NtupleFile: "ZZ_Sherpa"
+  Selection: "eventTruthFlavour_NOSYS==0"
+
+Sample: "wz"
+  Type: BACKGROUND
+  Title: "WZ"
+  FillColor: 2
+  LineColor: 2
+  NtupleFile: "WZ_Sherpa"
+
+%%other backgrounds%%
+
+Sample: "VVV"
+  Type: BACKGROUND
+  Title: "tZq"
+  FillColor: 20
+  LineColor: 20
+  NtupleFile: "VVV_Sherpa"
+
+Sample: "tzq"
+  Type: BACKGROUND
+  Title: "tZq"
+  FillColor: 9
+  LineColor: 9
+  NtupleFile: "tZq_aMCPy8EG"
+
+Sample: "ttG"
+  Type: BACKGROUND
+  Title: "t\bar{t}\gamma"
+  FillColor: 11
+  LineColor: 11
+  NtupleFile: "ttGamma_MadPy8EG"
+
+Sample: "tt"
+  Type: BACKGROUND
+  Title: "t\bar{t}"
+  FillColor: 5
+  LineColor: 5
+  NtupleFile: "tt_PhPy8EG"
+
+Sample: "ttW"
+  Type: BACKGROUND
+  Title: "t\bar{t}W"
+  FillColor: 12
+  LineColor: 12
+  NtupleFile: "ttW_Sherpa"
+
+Sample: "ttH"
+  Type: BACKGROUND
+  Title: "t\bar{t}H"
+  FillColor: 25
+  LineColor: 25
+  NtupleFile: "ttH_PhPy8EG"
+
+Sample: "ttWW"
+  Type: BACKGROUND
+  Title: "t\bar{t}WW"
+  FillColor: 7
+  LineColor: 7
+  NtupleFile: "ttWW_MadPy8EG"
+
+Sample: "ttt"
+  Type: BACKGROUND
+  Title: "t\bar{t}t"
+  FillColor: 30
+  LineColor: 30
+  NtupleFile: "ttt_MGPy8EG"
+
+Sample: "tttt"
+  Type: BACKGROUND
+  Title: "t\bar{t}t\bar{t}"
+  FillColor: 35
+  LineColor: 35
+  NtupleFile: "tttt_aMCPy8EG"
+
+Sample: "VH"
+  Type: BACKGROUND
+  Title: "VH"
+  FillColor: 40
+  LineColor: 40
+  NtupleFile: "VH_PhPy8EG"
+
+Sample: "tW"
+  Type: BACKGROUND
+  Title: "tW"
+  FillColor: 45
+  LineColor: 45
+  NtupleFile: "tW_PhPy8EG"
+
+Sample: "VG"
+  Type: BACKGROUND
+  Title: "V\gamma"
+  FillColor: 50
+  LineColor: 50
+  NtupleFile: "VGamma_Sherpa"
+
+Sample: "V"
+  Type: BACKGROUND
+  Title: "V+jets"
+  FillColor: 86
+  LineColor: 86
+  NtupleFile: "V_Sherpa"
+
+
+% --------------- %
+% - NORMFACTORS - %
+% --------------- %
+
+NormFactor: "SigXsecOverSM"
+  Title: "#it{#mu}(#it{tWZ})"
+  Nominal: 1
+  Min: -100
+  Max: 100
+  Samples: tWZ
+
+% --------------- %
+% - SYSTEMATICS - %
+% --------------- %
+

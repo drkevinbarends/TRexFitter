@@ -1,0 +1,311 @@
+% --------------- %
+% ---  JOB    --- %
+% --------------- %
+
+Job: "tWZ3L"
+  CmeLabel: "13 TeV"
+  POI: "SigXsecOverSM"
+  ReadFrom: NTUP
+  %ReplacementFile: twz4_replacement.txt
+  NtuplePaths: "/eos/user/k/kebarend/tWZ/TRexFitter/Samples/ThreeLeptonChannel/" 
+  OutputDir: "/eos/user/k/kebarend/tWZ/TRexFitter/Results/ThreeLeptonChannel/"
+  Label: "Four Lepton"
+  LumiLabel: "140fb^{-1}"
+  MCweight: "((lumi * xSection)/sumWeights_NOSYS) * weight_mc_NOSYS * weight_beamspot * weight_pileup_NOSYS * weight_jvt_effSF_NOSYS * weight_ftag_effSF_GN2v01_Continuous_NOSYS * globalTriggerEffSF_NOSYS * weight_leptonSF_tight_NOSYS"
+  Lumi: 1.0
+  GetChi2: STAT
+  PlotOptions: "NOXERR,NOENDERR"
+  %UseATLASRounding: TRUE
+  NtupleName: "reco"
+  DebugLevel: 1
+  SystControlPlots: FALSE
+  SystPruningShape: 0.01
+  SystPruningNorm: 0.01
+  HistoChecks: NOCRASH
+  SplitHistoFiles: TRUE
+  ImageFormat: "pdf"
+  SystCategoryTables: TRUE
+  DoSummaryPlot: TRUE
+  SummaryLogY: TRUE
+  SystControlPlots: TRUE
+  DoTables: TRUE
+  DoSignalRegionsPlot: TRUE
+  DoPieChartPlot: TRUE
+  DoSystNormalizationPlots: TRUE
+  %BlindingThreshold: 0.1
+  BlindSRs: TRUE
+  Label: "Preliminary"
+  %UseATLASRounding: TRUE
+  CorrelationThreshold: 0.1
+  RankingMaxNP: 10
+  PrePostFitCanvasSize: 650, 700
+  % CustomAsimov_PLACEHOLDER
+
+
+% --------------- %
+% ---  FIT    --- %
+% --------------- %
+
+Fit: "fit"
+  FitType: SPLUSB
+  FitBlind: True
+  POIAsimov: 1
+  UseMinos: SigXsecOverSM
+  %GetGoodnessOfFit: TRUE
+  %FitRegion: CRONLY     %part of blinding
+  NumCPU: 1
+  SetRandomInitialNPval: 0.05
+
+% --------------- %
+% ---  LIMIT    --- %
+% --------------- %
+
+Limit: "limit"
+  LimitType: ASYMPTOTIC
+  LimitBlind: TRUE  %part of blinding
+
+% --------------- %
+% ---  SIGNIFICANCE    --- %
+% --------------- %
+
+Significance: "sig"
+  SignificanceBlind: True
+  POIAsimov: 1
+
+% --------------- %
+% --- REGIONS --- %
+% --------------- %
+
+
+Region: "tWZSR"
+  Type: SIGNAL
+  Variable: "nBjets_NOSYS", 10,0,10
+  VariableTitle: "n(Bjets)"
+  Label: "3l (T), tWZ SR"
+  ShortLabel: "tWZ SR"
+  NtuplePathSuff: "tWZSR"
+  DataType: ASIMOV
+
+
+Region: "ttZCR"
+  Type: CONTROL
+  Variable: "nBjets_NOSYS", 10,0,10
+  VariableTitle: "n(Bjets)"
+  Label: "3l (T), ttZ CR"
+  ShortLabel: "ttZ CR"
+  NtuplePathSuff: "ttZCR"
+  DataType: DATA
+
+Region: "WZCR"
+  Type: CONTROL
+  Variable: "nBjets_NOSYS", 10,0,10
+  VariableTitle: "n(Bjets)"
+  Label: "3l (T), WZ CR"
+  ShortLabel: "WZ CR"
+  NtuplePathSuff: "WZCR"
+  DataType: DATA
+
+Region: "ZZCR"
+  Type: CONTROL
+  Variable: "nBjets_NOSYS", 10,0,10
+  VariableTitle: "n(Bjets)"
+  Label: "3l (T), ZZ CR"
+  ShortLabel: "ZZ CR"
+  NtuplePathSuff: "ZZCR"
+  DataType: DATA
+
+Region: "ttCR"
+  Type: CONTROL
+  Variable: "nBjets_NOSYS", 10,0,10
+  VariableTitle: "n(Bjets)"
+  Label: "3l (T), tt CR"
+  ShortLabel: "tt CR"
+  NtuplePathSuff: "ttCR"
+  DataType: DATA
+
+Region: "DYCR"
+  Type: CONTROL
+  Variable: "nBjets_NOSYS", 10,0,10
+  VariableTitle: "n(Bjets)"
+  Label: "3l (T), DY CR"
+  ShortLabel: "DY CR"
+  NtuplePathSuff: "DYCR"
+  DataType: DATA
+
+Region: "VR1"
+  Type: CONTROL
+  Variable: "nBjets_NOSYS", 10,0,10
+  VariableTitle: "n(Bjets)"
+  Label: "3l (T), VR1"
+  ShortLabel: "VR1"
+  NtuplePathSuff: "VR1"
+  DataType: DATA
+
+Region: "VR2"
+  Type: CONTROL
+  Variable: "nBjets_NOSYS", 10,0,10
+  VariableTitle: "n(Bjets)"
+  Label: "3l (T), VR2"
+  ShortLabel: "VR2"
+  NtuplePathSuff: "VR2"
+  DataType: DATA
+
+% --------------- %
+% --- SAMPLES --- %
+% --------------- %
+
+% Normal samples
+
+Sample: "data"
+  Title: "data"
+  Type: DATA
+  NtupleFile: "Data"
+
+Sample: "tWZ"
+  Type: SIGNAL
+  Title: "tWZ"
+  TexTitle: "$tWZ$"
+  FillColor: 1
+  LineColor: 1
+  NtupleFile: "tWZ_DR1"
+
+Sample: "ttz"
+  Type: BACKGROUND
+  Title: "t#bar{t}Z"
+  TexTitle: "t#bar{t}Z"
+  FillColorRGB: 0, 255, 0
+  LineColorRGB: 0, 255, 0
+  NtupleFile: "ttZ_Sherpa"
+
+Sample: "zz_b"
+  Type: BACKGROUND
+  Title: "ZZ+b"
+  FillColor: 593
+  LineColor: 593
+  NtupleFile: "ZZ_Sherpa"
+  Selection: "eventTruthFlavour_NOSYS==5"
+
+Sample: "zz_c"
+  Type: BACKGROUND
+  Title: "ZZ+c"
+  FillColor: 600
+  LineColor: 600
+  NtupleFile: "ZZ_Sherpa"
+  Selection: "eventTruthFlavour_NOSYS==4"
+
+Sample: "zz_l"
+  Type: BACKGROUND
+  Title: "ZZ+light"
+  FillColor: 602
+  LineColor: 602
+  NtupleFile: "ZZ_Sherpa"
+  Selection: "eventTruthFlavour_NOSYS==0"
+
+Sample: "wz"
+  Type: BACKGROUND
+  Title: "WZ"
+  FillColor: 2
+  LineColor: 2
+  NtupleFile: "WZ_Sherpa"
+
+%%other backgrounds%%
+
+Sample: "VVV"
+  Type: BACKGROUND
+  Title: "tZq"
+  FillColor: 20
+  LineColor: 20
+  NtupleFile: "VVV_Sherpa"
+
+Sample: "tzq"
+  Type: BACKGROUND
+  Title: "tZq"
+  FillColor: 9
+  LineColor: 9
+  NtupleFile: "tZq_aMCPy8EG"
+
+Sample: "ttG"
+  Type: BACKGROUND
+  Title: "t\bar{t}\gamma"
+  FillColor: 11
+  LineColor: 11
+  NtupleFile: "ttGamma_MadPy8EG"
+
+Sample: "tt"
+  Type: BACKGROUND
+  Title: "t\bar{t}"
+  FillColor: 5
+  LineColor: 5
+  NtupleFile: "tt_PhPy8EG"
+
+Sample: "ttW"
+  Type: BACKGROUND
+  Title: "t\bar{t}W"
+  FillColor: 12
+  LineColor: 12
+  NtupleFile: "ttW_Sherpa"
+
+Sample: "ttH"
+  Type: BACKGROUND
+  Title: "t\bar{t}H"
+  FillColor: 25
+  LineColor: 25
+  NtupleFile: "ttH_PhPy8EG"
+
+Sample: "ttWW"
+  Type: BACKGROUND
+  Title: "t\bar{t}WW"
+  FillColor: 7
+  LineColor: 7
+  NtupleFile: "ttWW_MadPy8EG"
+
+Sample: "ttt"
+  Type: BACKGROUND
+  Title: "t\bar{t}t"
+  FillColor: 30
+  LineColor: 30
+  NtupleFile: "ttt_MGPy8EG"
+
+Sample: "tttt"
+  Type: BACKGROUND
+  Title: "t\bar{t}t\bar{t}"
+  FillColor: 35
+  LineColor: 35
+  NtupleFile: "tttt_aMCPy8EG"
+
+Sample: "VH"
+  Type: BACKGROUND
+  Title: "VH"
+  FillColor: 40
+  LineColor: 40
+  NtupleFile: "VH_PhPy8EG"
+
+Sample: "tW"
+  Type: BACKGROUND
+  Title: "tW"
+  FillColor: 45
+  LineColor: 45
+  NtupleFile: "tW_PhPy8EG"
+
+Sample: "ZG"
+  Type: BACKGROUND
+  Title: "Z\gamma"
+  FillColor: 50
+  LineColor: 50
+  NtupleFile: "ZGamma_Sherpa"
+
+% --------------- %
+% - NORMFACTORS - %
+% --------------- %
+
+NormFactor: "SigXsecOverSM"
+  Title: "#it{#mu}(#it{tWZ})"
+  Nominal: 1
+  Min: -100
+  Max: 100
+  Samples: tWZ
+
+% --------------- %
+% - SYSTEMATICS - %
+% --------------- %
+
